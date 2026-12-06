@@ -4,10 +4,11 @@
 
 #include "CoreMinimal.h"
 #include "Blueprint/UserWidget.h"
-#include "Components/ScrollBox.h"
 #include "FocusableWidget.generated.h"
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FFocusableWidgetEvent);
+
+class UScrollBox;
 
 /**
  * 

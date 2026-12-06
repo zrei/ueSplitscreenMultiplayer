@@ -11,6 +11,8 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FUserWidgetEvent, UUserWidget*, Widg
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FUiSystemEvent);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FUiKeyEvent, FKey, Key);
 
+class UHudWidget;
+
 /**
  * 
  */
@@ -32,6 +34,12 @@ public:
 
 	bool IsWidgetInStack(UUserWidget* Widget) override;
 
+	void AddUiToHud(UWidget* Widget) override;
+
+	bool RemoveUiFromHud(UWidget* Widget) override;
+
+	void ToggleHudVisible(bool Visible) override;
+
 	bool IsIgnoredInputKey(FKey Key) override;
 
 	void OnKeyPressed(FKey Key) override;
@@ -39,8 +47,14 @@ public:
 protected:
 	virtual void Internal_AddWidgetToViewport(UUserWidget* Widget) PURE_VIRTUAL(UBaseuiSystemComponent::Internal_AddWidgetToViewport, );
 
+	virtual void Internal_InitHud() PURE_VIRTUAL(UBaseuiSystemComponent::Internal_GetOwnerForHud, );
+
+	void BeginPlay() override;
+
 private:
 	void Internal_RemoveWidgetFromViewport(UUserWidget* WidgetToRemove, bool IsTopLayer);
+
+	bool IsHudVisible();
 
 public:
 	UPROPERTY(BlueprintAssignable)
@@ -62,9 +76,12 @@ protected:
 	UPROPERTY(BlueprintReadWrite)
 	TArray<FKey> IgnoredInputKeys;
 
-private:
-	TArray<UUserWidget*> UiStack{};
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	TSubclassOf<UHudWidget> HudTemplate;
 
 	// will always be the lowest layer. all widgets will be added and removed from the canvas here
-	UUserWidget* HudLayer;
+	UHudWidget* HudLayer;
+
+private:
+	TArray<UUserWidget*> UiStack{};
 };

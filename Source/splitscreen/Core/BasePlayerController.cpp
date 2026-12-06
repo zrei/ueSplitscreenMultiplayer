@@ -7,6 +7,7 @@
 ABasePlayerController::ABasePlayerController() {
 	this->ComponentLedger = this->CreateDefaultSubobject<UComponentLedger>(TEXT("Component Ledger"));
 	this->InputController = this->CreateDefaultSubobject<UInputControllerComponent>(TEXT("Input Controller"));
+	this->PlayerUiSystem = this->CreateDefaultSubobject<UPlayerUiSystemComponent>(TEXT("Player Ui System"));
 }
 
 UComponentLedger* ABasePlayerController::GetComponentLedger() {

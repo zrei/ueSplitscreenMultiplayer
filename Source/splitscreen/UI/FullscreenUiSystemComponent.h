@@ -16,4 +16,6 @@ class SPLITSCREEN_API UFullscreenUiSystemComponent : public UBaseUiSystemCompone
 
 protected:
 	void Internal_AddWidgetToViewport(UUserWidget* Widget) override;
+
+	void Internal_InitHud() override;
 };

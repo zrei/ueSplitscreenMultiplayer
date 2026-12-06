@@ -10,6 +10,13 @@
 #include "UI/Widget/Base/FocusableWidget.h"
 #include "Core/Component Ledger/CoreHelper.h"
 #include "Common/Macros/ErrorMacros.h"
+#include "UI/HUD/HudWidget.h"
+
+void UBaseUiSystemComponent::BeginPlay() {
+	Super::BeginPlay();
+
+	this->Internal_InitHud();
+}
 
 void UBaseUiSystemComponent::AddWidgetToViewport(UUserWidget* Widget, bool HideOthers) {
 	if (HideOthers && !this->IsUiStackEmpty()) {
@@ -123,4 +130,23 @@ bool UBaseUiSystemComponent::IsIgnoredInputKey(FKey Key) {
 
 void UBaseUiSystemComponent::OnKeyPressed(FKey Key) {
 	this->OnUiKeyPressed.Broadcast(Key);
+}
+
+bool UBaseUiSystemComponent::IsHudVisible() {
+	return this->HudLayer->IsVisible();
+}
+
+void UBaseUiSystemComponent::AddUiToHud(UWidget* Widget) {
+	this->HudLayer->AddUiToHud(Widget);
+}
+
+bool UBaseUiSystemComponent::RemoveUiFromHud(UWidget* Widget) {
+	return this->HudLayer->RemoveUiFromHud(Widget);
+}
+
+void UBaseUiSystemComponent::ToggleHudVisible(bool Visible) {
+	if (this->IsHudVisible() == Visible)
+		return;
+
+	this->HudLayer->SetVisibility(Visible ? ESlateVisibility::HitTestInvisible : ESlateVisibility::Hidden);
 }

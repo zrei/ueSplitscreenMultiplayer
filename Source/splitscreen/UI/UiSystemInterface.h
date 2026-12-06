@@ -7,6 +7,7 @@
 #include "UiSystemInterface.generated.h"
 
 class UUserWidget;
+class UWidget;
 class ULocalPlayer;
 
 // This class does not need to be modified.
@@ -35,7 +36,13 @@ public:
 
 	virtual int GetWidgetStackIndex(UUserWidget* Widget) PURE_VIRTUAL(IUiSystemInterface::GetWidgetStackIndex, return -1;);
 
-	virtual bool IsWidgetInStack(UUserWidget* Widget) PURE_VIRTUAL(IUiSystemInterface::IsWidgetInStacl, return false;);
+	virtual bool IsWidgetInStack(UUserWidget* Widget) PURE_VIRTUAL(IUiSystemInterface::IsWidgetInStack, return false;);
+
+	virtual void AddUiToHud(UWidget* Widget) PURE_VIRTUAL(IUiSystemInterface::AddUiToHud, );
+
+	virtual bool RemoveUiFromHud(UWidget* Widget) PURE_VIRTUAL(IUiSystemInterface::RemoveUiFromHud, return false;);
+
+	virtual void ToggleHudVisible(bool Visible) PURE_VIRTUAL(IUiSystemInterface::ToggleHudVisible, );
 
 	virtual bool IsIgnoredInputKey(FKey Key) PURE_VIRTUAL(IUiSystemInterface::IsIgnoredInputKey, return false;);
 

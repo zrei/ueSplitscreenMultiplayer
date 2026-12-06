@@ -5,6 +5,7 @@
 #include "CoreMinimal.h"
 #include "GameFramework/PlayerController.h"
 #include "Component Ledger/CoreInterface.h"
+#include "UI/PlayerUiSystemComponent.h"
 #include "BasePlayerController.generated.h"
 
 class UInputControllerComponent;
@@ -30,4 +31,7 @@ protected:
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
 	TObjectPtr<UInputControllerComponent> InputController;
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
+	TObjectPtr<UPlayerUiSystemComponent> PlayerUiSystem;
 };

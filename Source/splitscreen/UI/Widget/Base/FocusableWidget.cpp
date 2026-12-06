@@ -2,6 +2,7 @@
 
 
 #include "FocusableWidget.h"
+#include "Components/ScrollBox.h"
 #include "UI/UiSystemInterface.h"
 #include "Kismet/GameplayStatics.h"
 #include "GameFramework/GameStateBase.h"
